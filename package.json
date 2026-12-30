@@ -1,0 +1,18 @@
+{
+  "name": "zenii-visitors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private visitor log for the Zenii and Sushant New Year Island site.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --ip 0.0.0.0",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
