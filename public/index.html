@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f4f1fa">
+  <title>Link visitors · Zenii &amp; Sushant</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Link visitors home">
+      <span class="brand-mark" aria-hidden="true">z</span>
+      <span class="brand-text">
+        <strong>Link visitors</strong>
+        <small>Zenii &amp; Sushant</small>
+      </span>
+    </a>
+    <div class="account" id="account" hidden>
+      <span class="account-dot" aria-hidden="true"></span>
+      <span>Owner</span>
+      <button class="link-button" id="signoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="card state-card" id="loading" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Opening your private visitor log…</p>
+    </section>
+
+    <section class="card state-card" id="signinView" hidden>
+      <span class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+      </span>
+      <p class="eyebrow">Private dashboard</p>
+      <h1>Open your private log</h1>
+      <p class="state-copy" id="signinCopy">Use your private owner link, or paste the key from that link.</p>
+      <form class="key-form" id="signinForm" novalidate>
+        <label class="sr-only" for="ownerKey">Owner key</label>
+        <input id="ownerKey" name="code" type="password" autocomplete="current-password" placeholder="Paste your owner key" spellcheck="false" autocapitalize="off" required>
+        <button class="button button-primary" id="signinBtn" type="submit">Open log</button>
+      </form>
+      <p class="key-error" id="signinError" role="alert" aria-live="polite"></p>
+      <p class="fine">Only the owner can see this log. The key stays in this browser.</p>
+    </section>
+
+    <section class="card state-card" id="errorView" hidden>
+      <span class="state-icon state-icon-warn" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      </span>
+      <h1>Could not load the log</h1>
+      <p class="state-copy" id="errorCopy">The visitor log did not answer. Check your connection and try again.</p>
+      <button class="button button-primary" id="retryBtn" type="button">Try again</button>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Private visitor log</p>
+          <h1>Who opened your link</h1>
+          <p class="lede">Every open of your New Year Island link, newest first.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-ghost" href="https://sushantakonwar3-svg.github.io/zenii-and-sushant/?notrack=1" target="_blank" rel="noopener">Open the site</a>
+          <button class="button button-primary" id="refreshBtn" type="button">Refresh</button>
+        </div>
+      </div>
+
+      <section class="stats" aria-label="Visit totals">
+        <article class="stat stat-rose">
+          <span>Total opens</span>
+          <strong id="statOpens">0</strong>
+          <small>All visits so far</small>
+        </article>
+        <article class="stat stat-violet">
+          <span>Unique browsers</span>
+          <strong id="statPeople">0</strong>
+          <small>Estimated from a random browser ID</small>
+        </article>
+        <article class="stat stat-gold">
+          <span>Last 24 hours</span>
+          <strong id="statLast24">0</strong>
+          <small>Fresh opens in one day</small>
+        </article>
+        <article class="stat stat-mint">
+          <span>Last open</span>
+          <strong id="statLastOpen">—</strong>
+          <small id="statLastOpenExact">No opens yet</small>
+        </article>
+      </section>
+
+      <section class="card link-card" aria-labelledby="personalLinkTitle">
+        <div class="section-copy">
+          <p class="eyebrow">Personal links</p>
+          <h2 id="personalLinkTitle">Know who clicked</h2>
+          <p>Send each person their own link. The log shows the name you put in the link. A plain link shows as <strong>Someone</strong>.</p>
+        </div>
+        <form class="link-form" id="linkForm" novalidate>
+          <label class="sr-only" for="linkName">Name for the personal link</label>
+          <input id="linkName" name="name" type="text" maxlength="40" placeholder="Type a name, like Zenii" autocomplete="off" spellcheck="false">
+          <button class="button button-primary" type="submit">Copy link</button>
+        </form>
+        <div class="link-result" id="linkResultWrap" hidden>
+          <code id="linkResult"></code>
+        </div>
+        <p class="fine" id="linkStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card list-card" aria-labelledby="recentTitle">
+        <div class="list-head">
+          <div>
+            <p class="eyebrow">Activity</p>
+            <h2 id="recentTitle">Recent opens</h2>
+          </div>
+          <span class="updated" id="updatedAt"></span>
+        </div>
+
+        <div class="empty" id="emptyState" hidden>
+          <span class="empty-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
+          </span>
+          <h3>No opens yet</h3>
+          <p>Share your link. When someone opens it, their visit appears here. Add <code>?for=Name</code> to the link to see who it was for.</p>
+        </div>
+
+        <div class="visits-wrap" id="visitsWrap" hidden>
+          <div class="visit-head" aria-hidden="true">
+            <span>Who</span>
+            <span>When</span>
+            <span>Page</span>
+            <span>Place</span>
+            <span>Device</span>
+          </div>
+          <ol class="visits" id="visitsList"></ol>
+        </div>
+
+        <p class="fine privacy-note">Records time, page, link label, browser, device and city-level location. IP addresses are not stored.</p>
+      </section>
+    </section>
+
+    <noscript>
+      <section class="card state-card">
+        <h1>JavaScript is needed</h1>
+        <p class="state-copy">Turn on JavaScript to open the private visitor log.</p>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="page-foot">
+    <span>Private to the owner.</span>
+    <span>Zenii &amp; Sushant · New Year Island</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
